@@ -5,7 +5,7 @@
 <title>Sorry Priya with love 💚</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  
+
   body {
     min-height: 100vh;
     background: radial-gradient(ellipse at center, #0d4d0d 0%, #062806 50%, #000000 100%);
@@ -16,7 +16,7 @@
     align-items: center;
     justify-content: center;
   }
-  
+
   /* Animated background particles */
   .bg-particle {
     position: absolute;
@@ -25,16 +25,17 @@
     background: #00ff00;
     border-radius: 50%;
     opacity: 0.3;
+    will-change: transform, opacity;
     animation: floatBg 20s linear infinite;
   }
-  
+
   @keyframes floatBg {
-    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    0% { transform: translate3d(0, 100vh, 0); opacity: 0; }
     10% { opacity: 0.4; }
     90% { opacity: 0.4; }
-    100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+    100% { transform: translate3d(100px, -100vh, 0); opacity: 0; }
   }
-  
+
   /* Title */
   .title {
     position: fixed;
@@ -44,34 +45,24 @@
     font-size: 42px;
     font-weight: bold;
     color: #b8ffb8;
-    text-shadow: 
-      0 0 20px #00ff00, 
-      0 0 40px #00cc00, 
+    text-shadow:
+      0 0 20px #00ff00,
+      0 0 40px #00cc00,
       0 0 80px #009900,
       0 0 120px #006600;
     letter-spacing: 6px;
-    animation: titlePulse 2.5s ease-in-out infinite, titleFloat 4s ease-in-out infinite;
+    animation: titleFloat 4s ease-in-out infinite;
     z-index: 100;
     text-align: center;
+    will-change: transform;
   }
-  
-  @keyframes titlePulse {
-    0%, 100% { 
-      text-shadow: 0 0 20px #00ff00, 0 0 40px #00cc00, 0 0 80px #009900;
-      transform: translateX(-50%) scale(1);
-    }
-    50% { 
-      text-shadow: 0 0 40px #00ff00, 0 0 80px #00ff00, 0 0 120px #00cc00, 0 0 160px #009900;
-      transform: translateX(-50%) scale(1.05);
-    }
-  }
-  
+
   @keyframes titleFloat {
-    0%, 100% { top: 4%; }
-    50% { top: 3.5%; }
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
   }
-  
-  /* 3D Heart Scene - Moved up & slightly transparent to let couple shine */
+
+  /* 3D Heart Scene */
   .heart-scene {
     position: fixed;
     top: 35%;
@@ -84,37 +75,34 @@
     opacity: 0.6;
     z-index: 10;
     pointer-events: none;
+    will-change: transform;
   }
-  
+
   @keyframes sceneRotate {
     0% { transform: translate(-50%, -50%) rotateY(0deg) rotateX(15deg); }
     100% { transform: translate(-50%, -50%) rotateY(360deg) rotateX(15deg); }
   }
-  
+
   .sorry-word {
     position: absolute;
     color: #7fff7f;
     font-weight: bold;
-    text-shadow: 
-      0 0 10px #00ff00, 
+    text-shadow:
+      0 0 10px #00ff00,
       0 0 20px #00cc00,
       0 0 30px #009900;
     transform-style: preserve-3d;
     white-space: nowrap;
+    /* Animate opacity instead of text-shadow for GPU acceleration */
     animation: wordPulse 3s ease-in-out infinite alternate;
+    will-change: opacity;
   }
-  
+
   @keyframes wordPulse {
-    from { 
-      text-shadow: 0 0 10px #00ff00, 0 0 20px #00cc00;
-      color: #7fff7f;
-    }
-    to { 
-      text-shadow: 0 0 20px #00ff00, 0 0 40px #00ff00, 0 0 60px #00cc00;
-      color: #b8ffb8;
-    }
+    from { opacity: 0.5; }
+    to { opacity: 1; }
   }
-  
+
   /* Center glow */
   .center-glow {
     position: absolute;
@@ -127,77 +115,173 @@
     border-radius: 50%;
     animation: glowPulse 2s ease-in-out infinite;
     pointer-events: none;
+    will-change: transform, opacity;
   }
-  
+
   @keyframes glowPulse {
     0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
     50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.8; }
   }
-  
+
   /* Couple Scene Container */
   .couple-container {
     position: fixed;
-    bottom: 12%;
+    bottom: 8%;
     left: 50%;
     transform: translateX(-50%);
-    width: 550px;
-    height: 380px;
+    width: 600px;
+    height: 440px;
     z-index: 50;
     animation: fadeInUp 2s ease-out 0.5s forwards;
     opacity: 0;
+    will-change: transform, opacity;
+    filter: drop-shadow(0 10px 30px rgba(0, 80, 0, 0.6));
   }
-  
+
   @keyframes fadeInUp {
     from { opacity: 0; transform: translateX(-50%) translateY(30px); }
     to { opacity: 1; transform: translateX(-50%) translateY(0); }
   }
-  
-  /* SVG Animations */
+
+  .couple-container svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* ----- Smooth Animations for the couple ----- */
   .glow-heart {
-    animation: heartBeat 1.5s ease-in-out infinite;
-    transform-origin: 240px 210px;
+    transform-origin: 255px 220px;
+    animation: heartBeat 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    will-change: transform, filter;
   }
-  
+
   @keyframes heartBeat {
-    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px #00ff00); }
-    50% { transform: scale(1.2); filter: drop-shadow(0 0 15px #00ff00); }
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px #00ff66) drop-shadow(0 0 16px #00cc44); }
+    15% { transform: scale(1.18); filter: drop-shadow(0 0 14px #00ff66) drop-shadow(0 0 28px #00ff44); }
+    30% { transform: scale(1.05); }
+    45% { transform: scale(1.12); }
+    60% { transform: scale(1); }
   }
-  
+
   .boy-group {
-    animation: boyBreathe 3s ease-in-out infinite;
-    transform-origin: 180px 320px;
+    transform-origin: 180px 340px;
+    animation: boyBreathe 3.4s ease-in-out infinite;
+    will-change: transform;
   }
-  
+
   @keyframes boyBreathe {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-3px); }
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-2px) rotate(0.3deg); }
   }
-  
+
   .girl-group {
-    animation: girlBreathe 4s ease-in-out infinite;
-    transform-origin: 380px 330px;
+    transform-origin: 380px 370px;
+    animation: girlBreathe 4.2s ease-in-out infinite;
+    will-change: transform;
   }
-  
+
   @keyframes girlBreathe {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-2px); }
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-1.5px) rotate(-0.2deg); }
   }
-  
-  .tear {
-    animation: tearDrop 2.5s ease-in infinite;
+
+  .girl-hair-flow {
+    transform-origin: 380px 100px;
+    animation: hairSway 5s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  @keyframes hairSway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(0.8deg); }
+  }
+
+  .boy-hair-flow {
+    transform-origin: 193px 95px;
+    animation: hairSway2 4s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  @keyframes hairSway2 {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-0.5deg); }
+  }
+
+  /* Eye blinking */
+  .boy-eyes, .girl-eyes {
+    transform-origin: center;
+    animation: blink 5s ease-in-out infinite;
+    will-change: transform;
+  }
+  .girl-eyes { animation-delay: 0.4s; }
+
+  @keyframes blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95%, 97% { transform: scaleY(0.1); }
+  }
+
+  /* Tears */
+  .tear-boy {
+    animation: tearDropBoy 3s ease-in infinite;
     opacity: 0;
+    will-change: transform, opacity;
   }
-  
-  @keyframes tearDrop {
+
+  @keyframes tearDropBoy {
     0% { transform: translateY(0); opacity: 0; }
-    20% { opacity: 1; }
-    100% { transform: translateY(50px); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateY(45px); opacity: 0; }
   }
-  
+
+  .tear-girl-1 {
+    animation: tearDropGirl1 3.4s ease-in infinite;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .tear-girl-2 {
+    animation: tearDropGirl2 3.4s ease-in infinite 0.6s;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  @keyframes tearDropGirl1 {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateY(55px); opacity: 0; }
+  }
+  @keyframes tearDropGirl2 {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateY(55px); opacity: 0; }
+  }
+
+  /* Heart particles rising from the offered heart */
+  .heart-spark {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #00ff66;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00ff66, 0 0 20px #00cc44;
+    animation: sparkRise 2.2s ease-out infinite;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  @keyframes sparkRise {
+    0% { transform: translate(0,0) scale(0.4); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translate(var(--dx), -80px) scale(0.2); opacity: 0; }
+  }
+
   /* Bottom message */
   .message {
     position: fixed;
-    bottom: 4%;
+    bottom: 3%;
     left: 50%;
     transform: translateX(-50%);
     color: #d4ffd4;
@@ -208,13 +292,14 @@
     animation: messageFade 3s ease-in-out infinite;
     z-index: 100;
     max-width: 80%;
+    will-change: transform, opacity;
   }
-  
+
   @keyframes messageFade {
     0%, 100% { opacity: 0.7; transform: translateX(-50%) translateY(0); }
     50% { opacity: 1; transform: translateX(-50%) translateY(-10px); }
   }
-  
+
   /* Falling sorry words */
   .falling {
     position: fixed;
@@ -225,15 +310,16 @@
     opacity: 0.6;
     pointer-events: none;
     z-index: 1;
+    will-change: transform, opacity;
   }
-  
+
   @keyframes fall {
     0% { transform: translateY(-100vh) rotate(0deg); opacity: 0; }
     10% { opacity: 0.7; }
     90% { opacity: 0.7; }
     100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
   }
-  
+
   /* Sparkles */
   .sparkle {
     position: fixed;
@@ -244,11 +330,27 @@
     box-shadow: 0 0 15px #00ff00, 0 0 30px #00ff00;
     animation: sparkle 2.5s linear infinite;
     pointer-events: none;
+    will-change: transform, opacity;
   }
-  
+
   @keyframes sparkle {
     0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
     50% { opacity: 1; transform: scale(2) rotate(180deg); }
+  }
+
+  /* Soft vignette to focus the couple */
+  .vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 75%, transparent 30%, rgba(0,0,0,0.55) 75%, rgba(0,0,0,0.85) 100%);
+    z-index: 40;
+  }
+
+  @media (max-width: 640px) {
+    .couple-container { width: 95vw; height: 70vh; }
+    .title { font-size: 28px; letter-spacing: 3px; }
+    .heart-scene { width: 320px; height: 320px; }
   }
 </style>
 </head>
@@ -261,108 +363,317 @@
   <div id="heartContainer"></div>
 </div>
 
+<!-- Vignette for depth -->
+<div class="vignette"></div>
+
 <!-- Animated Couple Scene -->
 <div class="couple-container">
-  <svg viewBox="0 0 550 380" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <filter id="greenGlow" x="-20%" y="-20%" width="140%" height="140%">
-        <feGaussianBlur stdDeviation="4" result="blur"/>
-        <feMerge>
-          <feMergeNode in="blur"/>
-          <feMergeNode in="SourceGraphic"/>
-        </feMerge>
-      </filter>
+      <!-- Skin gradient -->
+      <radialGradient id="skinGrad" cx="40%" cy="35%" r="75%">
+        <stop offset="0%" stop-color="#fde4ca"/>
+        <stop offset="55%" stop-color="#f3c79a"/>
+        <stop offset="100%" stop-color="#c89767"/>
+      </radialGradient>
+
+      <radialGradient id="skinGrad2" cx="55%" cy="35%" r="75%">
+        <stop offset="0%" stop-color="#fde0c2"/>
+        <stop offset="55%" stop-color="#efc090"/>
+        <stop offset="100%" stop-color="#c08858"/>
+      </radialGradient>
+
+      <!-- Boy's shirt gradient -->
+      <linearGradient id="boyShirt" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#3f9a3f"/>
+        <stop offset="55%" stop-color="#246a24"/>
+        <stop offset="100%" stop-color="#0f3d0f"/>
+      </linearGradient>
+
+      <linearGradient id="boyShirtDark" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#2a6a2a"/>
+        <stop offset="100%" stop-color="#0a2d0a"/>
+      </linearGradient>
+
+      <!-- Girl's dress gradient -->
+      <linearGradient id="girlDress" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#6fc06f"/>
+        <stop offset="55%" stop-color="#3a8a3a"/>
+        <stop offset="100%" stop-color="#1a4a1a"/>
+      </linearGradient>
+
+      <!-- Hair gradients -->
+      <linearGradient id="boyHair" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#3a2515"/>
+        <stop offset="100%" stop-color="#1a0f05"/>
+      </linearGradient>
+
+      <linearGradient id="girlHair" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#4a3020"/>
+        <stop offset="50%" stop-color="#3a2515"/>
+        <stop offset="100%" stop-color="#2a1808"/>
+      </linearGradient>
+
+      <!-- Heart gradient -->
+      <radialGradient id="heartGrad" cx="35%" cy="30%" r="80%">
+        <stop offset="0%" stop-color="#d6ffce"/>
+        <stop offset="35%" stop-color="#33ff66"/>
+        <stop offset="75%" stop-color="#00cc33"/>
+        <stop offset="100%" stop-color="#006611"/>
+      </radialGradient>
+
+      <!-- Ground shadow gradient -->
+      <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="rgba(0,60,0,0.55)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+      </radialGradient>
     </defs>
 
     <!-- Ground shadow -->
-    <ellipse cx="275" cy="340" rx="200" ry="15" fill="rgba(0,50,0,0.3)"/>
+    <ellipse cx="300" cy="408" rx="240" ry="14" fill="url(#groundShadow)"/>
+    <ellipse cx="180" cy="405" rx="100" ry="9" fill="rgba(0,40,0,0.5)"/>
+    <ellipse cx="390" cy="408" rx="80" ry="8" fill="rgba(0,40,0,0.5)"/>
 
-    <!-- BOY (Kneeling on left, offering heart) -->
+    <!-- ===================== BOY ===================== -->
     <g class="boy-group">
-      <!-- Back leg (kneeling) -->
-      <path d="M140,260 L120,320 L160,320 L170,260" fill="#1a4a1a"/>
-      <!-- Front leg (knee up) -->
-      <path d="M220,260 L240,300 L260,300 L230,250" fill="#1a4a1a"/>
-      <!-- Body -->
-      <path d="M150,170 L140,260 L220,260 L210,170 Z" fill="#2d6a2d"/>
+      <!-- Back leg -->
+      <path d="M150,275 Q138,310 128,345 Q124,360 142,362 L178,358 Q184,330 188,300 Z" fill="url(#boyShirtDark)" stroke="#0a2d0a" stroke-width="1"/>
+      <path d="M135,358 Q118,378 112,395 L160,395 Q165,378 168,362 Z" fill="#1a3a1a" stroke="#0a2d0a" stroke-width="0.6"/>
+      <ellipse cx="135" cy="397" rx="28" ry="8" fill="#0a1a0a"/>
+      <ellipse cx="128" cy="394" rx="10" ry="3" fill="#1a2a1a" opacity="0.6"/>
+
+      <!-- Front leg -->
+      <path d="M205,270 Q218,288 242,300 Q258,306 252,322 L212,328 Q198,312 192,290 Z" fill="url(#boyShirt)" stroke="#0a2d0a" stroke-width="1"/>
+      <path d="M232,308 Q250,328 258,358 L250,370 Q228,370 218,358 Q213,335 213,313 Z" fill="url(#boyShirtDark)" stroke="#0a2d0a" stroke-width="0.6"/>
+      <ellipse cx="240" cy="372" rx="24" ry="7" fill="#0a1a0a"/>
+      <ellipse cx="244" cy="369" rx="9" ry="2.5" fill="#1a2a1a" opacity="0.6"/>
+
+      <!-- Torso -->
+      <path d="M152,180 Q142,222 144,268 Q150,284 178,288 Q214,290 228,276 Q234,250 222,200 Q212,178 190,173 Q168,172 152,180 Z" fill="url(#boyShirt)" stroke="#0a2d0a" stroke-width="1"/>
+      <path d="M165,195 Q160,240 158,278" stroke="#0a3a0a" stroke-width="1.5" fill="none" opacity="0.4"/>
+      <path d="M210,195 Q215,240 218,278" stroke="#0a3a0a" stroke-width="1.5" fill="none" opacity="0.4"/>
+      <path d="M190,185 Q188,235 188,285" stroke="#1a5a1a" stroke-width="1" fill="none" opacity="0.3"/>
+
+      <!-- Collar -->
+      <path d="M173,175 Q185,188 197,175 Q204,180 200,192 Q185,198 173,192 Q168,182 173,175" fill="#1a4a1a" stroke="#0a2d0a" stroke-width="0.6"/>
+      <path d="M178,180 Q186,186 194,180" stroke="#3a8a3a" stroke-width="0.8" fill="none" opacity="0.7"/>
+
+      <!-- Neck -->
+      <path d="M180,162 Q180,174 184,180 L196,180 Q200,174 200,162 Z" fill="url(#skinGrad)"/>
+      <path d="M182,170 Q190,175 198,170" stroke="#c89878" stroke-width="1" fill="none" opacity="0.5"/>
+
       <!-- Head -->
-      <circle cx="180" cy="140" r="30" fill="#f5d0b0"/>
-      <!-- Hair -->
-      <path d="M150,135 Q180,100 210,135 Q215,155 205,150 Q180,120 155,150 Q145,155 150,135" fill="#2a1a0a"/>
-      <!-- Face (Pleading) -->
-      <circle cx="170" cy="135" r="3" fill="#333"/>
-      <circle cx="190" cy="135" r="3" fill="#333"/>
-      <path d="M173,155 Q180,150 187,155" stroke="#333" stroke-width="2" fill="none"/>
-      <!-- Arm (back) -->
-      <path d="M150,180 L130,230" stroke="#f5d0b0" stroke-width="12" stroke-linecap="round" fill="none"/>
-      <!-- Arm (front, offering heart) -->
-      <path d="M210,180 L240,210" stroke="#f5d0b0" stroke-width="12" stroke-linecap="round" fill="none"/>
-      
-      <!-- Glowing Heart in hands -->
-      <path class="glow-heart" d="M240,200 C240,185 260,185 260,200 C260,215 240,235 240,235 C240,235 220,215 220,200 C220,185 240,185 240,200" fill="#00ff00" filter="url(#greenGlow)"/>
+      <g class="boy-head">
+        <path d="M162,98 Q157,130 163,156 Q174,172 193,172 Q214,172 222,156 Q228,130 222,98 Q216,82 193,79 Q172,80 162,98 Z" fill="url(#skinGrad)" stroke="#c89878" stroke-width="0.6"/>
+        <ellipse cx="160" cy="130" rx="5" ry="8" fill="url(#skinGrad)" stroke="#c89878" stroke-width="0.5"/>
+        <ellipse cx="161" cy="131" rx="2" ry="4" fill="#c89878" opacity="0.6"/>
+
+        <path d="M160,108 Q156,85 175,73 Q193,67 213,73 Q230,85 226,110 Q224,118 220,115 Q216,98 208,93 Q198,89 193,91 Q186,86 178,93 Q168,96 165,115 Q161,118 160,108" fill="url(#boyHair)"/>
+
+        <g class="boy-hair-flow">
+          <path d="M178,90 Q183,100 188,94" stroke="#1a0f05" stroke-width="1" fill="none" opacity="0.7"/>
+          <path d="M193,88 Q198,98 203,93" stroke="#1a0f05" stroke-width="1" fill="none" opacity="0.7"/>
+          <path d="M208,92 Q212,102 215,97" stroke="#1a0f05" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M170,102 Q175,110 178,105" stroke="#1a0f05" stroke-width="0.9" fill="none" opacity="0.6"/>
+          <path d="M180,85 Q195,80 210,85" stroke="#5a3a25" stroke-width="2" fill="none" opacity="0.5"/>
+        </g>
+
+        <path d="M170,116 Q178,110 187,115" stroke="#2a1a0a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M199,115 Q208,110 216,116" stroke="#2a1a0a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+        <g class="boy-eyes">
+          <ellipse cx="178" cy="130" rx="4.5" ry="5.5" fill="#fff"/>
+          <circle cx="178" cy="127" r="2.8" fill="#4a3a25"/>
+          <circle cx="178" cy="126" r="1.2" fill="#000"/>
+          <circle cx="177" cy="125" r="0.5" fill="#fff"/>
+          <path d="M173,127 Q178,124 183,127" stroke="#3a2515" stroke-width="1" fill="none" opacity="0.6"/>
+
+          <ellipse cx="208" cy="130" rx="4.5" ry="5.5" fill="#fff"/>
+          <circle cx="208" cy="127" r="2.8" fill="#4a3a25"/>
+          <circle cx="208" cy="126" r="1.2" fill="#000"/>
+          <circle cx="207" cy="125" r="0.5" fill="#fff"/>
+          <path d="M203,127 Q208,124 213,127" stroke="#3a2515" stroke-width="1" fill="none" opacity="0.6"/>
+        </g>
+
+        <path d="M193,138 Q190,148 193,153 Q196,155 199,153" stroke="#c89878" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="194" cy="153" rx="1.2" ry="0.8" fill="#c89878" opacity="0.5"/>
+        <ellipse cx="198" cy="153" rx="1.2" ry="0.8" fill="#c89878" opacity="0.5"/>
+
+        <path d="M183,162 Q193,167 203,162" stroke="#7a3a2a" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M186,163 Q193,168 200,163 Q193,166 186,163" fill="#5a2a1a" opacity="0.6"/>
+        <path d="M186,164 Q193,166 200,164" stroke="#d68868" stroke-width="0.8" fill="none" opacity="0.5"/>
+
+        <ellipse cx="168" cy="150" rx="7" ry="4.5" fill="#e89878" opacity="0.4"/>
+        <ellipse cx="218" cy="150" rx="7" ry="4.5" fill="#e89878" opacity="0.4"/>
+        <path d="M178,104 Q193,102 208,104" stroke="#c89878" stroke-width="0.7" fill="none" opacity="0.4"/>
+
+        <ellipse class="tear-boy" cx="178" cy="138" rx="2.2" ry="3.5" fill="#88ccff" opacity="0.85"/>
+      </g>
+
+      <!-- Back arm -->
+      <path d="M150,198 Q134,240 128,278 Q126,290 140,292 Q152,288 158,272 Q162,242 168,210 Z" fill="url(#boyShirt)" stroke="#0a2d0a" stroke-width="1"/>
+      <path d="M128,282 Q140,285 152,280" stroke="#0a3a0a" stroke-width="1.2" fill="none" opacity="0.6"/>
+      <ellipse cx="134" cy="288" rx="10" ry="8" fill="url(#skinGrad)" stroke="#c89878" stroke-width="0.5"/>
+      <path d="M126,288 Q130,294 134,295" stroke="#c89878" stroke-width="0.6" fill="none" opacity="0.5"/>
+
+      <!-- Front arm -->
+      <path d="M215,188 Q238,200 254,216 Q262,226 256,238 Q244,240 234,230 Q220,220 210,205 Z" fill="url(#boyShirt)" stroke="#0a2d0a" stroke-width="1"/>
+      <path d="M250,222 Q258,228 256,236" stroke="#0a3a0a" stroke-width="1.2" fill="none" opacity="0.6"/>
+
+      <!-- Hand -->
+      <path d="M248,222 Q260,226 262,236 Q260,242 252,240 Q244,236 244,228 Z" fill="url(#skinGrad)" stroke="#c89878" stroke-width="0.5"/>
+      <path d="M250,225 Q256,228 260,232" stroke="#c89878" stroke-width="0.6" fill="none" opacity="0.6"/>
+      <path d="M248,230 Q254,232 258,236" stroke="#c89878" stroke-width="0.6" fill="none" opacity="0.5"/>
+
+      <!-- Heart -->
+      <g class="glow-heart">
+        <path d="M255,210 C255,198 273,198 273,212 C273,224 255,242 255,242 C255,242 237,224 237,212 C237,198 255,198 255,210" fill="url(#heartGrad)"/>
+        <path d="M249,209 C249,205 255,205 255,210 C255,205 261,205 261,209 C261,214 255,220 255,220 C255,220 249,214 249,209" fill="#e6ffe0" opacity="0.5"/>
+        <circle cx="250" cy="210" r="1.5" fill="#ffffff" opacity="0.9"/>
+      </g>
     </g>
 
-    <!-- GIRL (Standing on right, sad) -->
+    <!-- ===================== GIRL ===================== -->
     <g class="girl-group">
+      <!-- Legs -->
+      <path d="M368,295 Q363,335 360,378 L382,378 Q385,335 387,295 Z" fill="url(#skinGrad2)" stroke="#c89878" stroke-width="0.5"/>
+      <path d="M393,295 Q396,335 398,378 L420,378 Q417,335 412,295 Z" fill="url(#skinGrad2)" stroke="#c89878" stroke-width="0.5"/>
+      <path d="M372,310 Q370,340 368,370" stroke="#c89878" stroke-width="0.8" fill="none" opacity="0.4"/>
+      <path d="M405,310 Q407,340 410,370" stroke="#c89878" stroke-width="0.8" fill="none" opacity="0.4"/>
+
+      <!-- Shoes -->
+      <ellipse cx="371" cy="382" rx="15" ry="6" fill="#2a1a1a"/>
+      <ellipse cx="367" cy="380" rx="6" ry="2" fill="#5a3a2a" opacity="0.6"/>
+      <ellipse cx="409" cy="382" rx="15" ry="6" fill="#2a1a1a"/>
+      <ellipse cx="405" cy="380" rx="6" ry="2" fill="#5a3a2a" opacity="0.6"/>
+
       <!-- Dress -->
-      <path d="M350,160 L330,330 L430,330 L410,160 Z" fill="#4a8c4a"/>
+      <path d="M343,170 Q333,222 323,292 Q318,342 320,378 L420,378 Q422,342 417,292 Q407,222 397,170 Q380,164 370,170 Q360,164 343,170 Z" fill="url(#girlDress)" stroke="#1a3a1a" stroke-width="1"/>
+      <path d="M355,200 Q353,260 350,335" stroke="#1a4a1a" stroke-width="1.5" fill="none" opacity="0.5"/>
+      <path d="M388,200 Q390,260 393,335" stroke="#1a4a1a" stroke-width="1.5" fill="none" opacity="0.5"/>
+      <path d="M372,210 Q372,275 372,345" stroke="#1a4a1a" stroke-width="1" fill="none" opacity="0.35"/>
+      <path d="M335,260 Q333,310 330,360" stroke="#1a4a1a" stroke-width="1.2" fill="none" opacity="0.4"/>
+      <path d="M408,260 Q410,310 412,360" stroke="#1a4a1a" stroke-width="1.2" fill="none" opacity="0.4"/>
+      <path d="M348,185 Q346,230 344,275" stroke="#7fcc7f" stroke-width="1.5" fill="none" opacity="0.4"/>
+      <path d="M395,185 Q397,230 399,275" stroke="#7fcc7f" stroke-width="1.5" fill="none" opacity="0.3"/>
+
+      <!-- Collar -->
+      <path d="M358,168 Q370,180 382,168 Q390,172 387,182 Q370,188 356,182 Q353,172 358,168" fill="#2a5a2a" stroke="#1a3a1a" stroke-width="0.6"/>
+      <path d="M363,174 Q370,178 378,174" stroke="#4a8c4a" stroke-width="0.7" fill="none" opacity="0.7"/>
+
+      <!-- Neck -->
+      <path d="M368,152 Q368,166 372,170 L384,170 Q388,166 388,152 Z" fill="url(#skinGrad2)"/>
+      <path d="M370,162 Q378,166 386,162" stroke="#c89878" stroke-width="0.9" fill="none" opacity="0.5"/>
+
       <!-- Head -->
-      <circle cx="380" cy="130" r="32" fill="#f5d0b0"/>
-      <!-- Hair (Long, sad) -->
-      <path d="M348,130 Q380,85 412,130 Q420,180 415,220 L395,220 Q400,180 390,160 Q380,130 370,160 Q360,180 365,220 L345,220 Q340,180 348,130" fill="#3d2b1f"/>
-      <!-- Face (Sad, looking down) -->
-      <path d="M370,125 Q375,128 380,125" stroke="#333" stroke-width="2.5" fill="none"/>
-      <path d="M385,125 Q390,128 395,125" stroke="#333" stroke-width="2.5" fill="none"/>
-      <path d="M372,148 Q382,142 392,148" stroke="#333" stroke-width="2.5" fill="none"/>
-      
-      <!-- Animated Tear -->
-      <circle class="tear" cx="392" cy="132" r="3.5" fill="#88ccff"/>
-      
-      <!-- Arms (crossed/hugging self sadly) -->
-      <path d="M350,170 L330,230 L350,220" stroke="#f5d0b0" stroke-width="12" stroke-linecap="round" fill="none"/>
-      <path d="M410,170 L430,230 L410,220" stroke="#f5d0b0" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <g class="girl-head">
+        <path d="M353,92 Q348,124 354,150 Q364,166 380,166 Q397,166 404,150 Q410,124 404,92 Q398,76 380,73 Q364,74 353,92 Z" fill="url(#skinGrad2)" stroke="#c89878" stroke-width="0.6"/>
+        <ellipse cx="404" cy="128" rx="5" ry="8" fill="url(#skinGrad2)" stroke="#c89878" stroke-width="0.5"/>
+        <ellipse cx="403" cy="129" rx="2" ry="4" fill="#c89878" opacity="0.6"/>
+
+        <g class="girl-hair-flow">
+          <path d="M348,98 Q343,78 360,68 Q380,60 400,68 Q417,78 412,98 Q414,140 417,182 Q420,222 422,265 L406,270 Q409,222 406,182 Q403,140 399,108 Q380,92 362,108 Q358,140 355,182 Q352,222 348,270 L338,265 Q340,222 343,182 Q346,140 348,98" fill="url(#girlHair)" stroke="#1a0f05" stroke-width="0.6"/>
+          <path d="M355,95 Q360,80 380,76 Q400,80 405,95 Q400,90 390,92 Q380,86 370,92 Q360,90 355,95" fill="url(#girlHair)" stroke="#1a0f05" stroke-width="0.4"/>
+          <path d="M362,100 Q360,140 358,180" stroke="#2a1808" stroke-width="1" fill="none" opacity="0.5"/>
+          <path d="M398,100 Q400,140 402,180" stroke="#2a1808" stroke-width="1" fill="none" opacity="0.5"/>
+          <path d="M370,95 Q372,130 370,165" stroke="#2a1808" stroke-width="0.8" fill="none" opacity="0.4"/>
+          <path d="M390,95 Q388,130 390,165" stroke="#2a1808" stroke-width="0.8" fill="none" opacity="0.4"/>
+          <path d="M363,82 Q380,76 397,82" stroke="#6a4a30" stroke-width="2.5" fill="none" opacity="0.5"/>
+          <path d="M360,110 Q362,140 360,175" stroke="#5a3a25" stroke-width="1.2" fill="none" opacity="0.4"/>
+        </g>
+
+        <path d="M362,114 Q370,111 378,116" stroke="#2a1808" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M384,116 Q392,111 400,114" stroke="#2a1808" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+        <g class="girl-eyes">
+          <ellipse cx="370" cy="130" rx="5" ry="4.5" fill="#fff"/>
+          <circle cx="370" cy="132" r="2.8" fill="#4a3a25"/>
+          <circle cx="370" cy="132" r="1.2" fill="#000"/>
+          <circle cx="369" cy="131" r="0.5" fill="#fff"/>
+          <path d="M365,128 Q370,125 375,128" stroke="#3a2515" stroke-width="1" fill="none" opacity="0.7"/>
+
+          <ellipse cx="392" cy="130" rx="5" ry="4.5" fill="#fff"/>
+          <circle cx="392" cy="132" r="2.8" fill="#4a3a25"/>
+          <circle cx="392" cy="132" r="1.2" fill="#000"/>
+          <circle cx="391" cy="131" r="0.5" fill="#fff"/>
+          <path d="M387,128 Q392,125 397,128" stroke="#3a2515" stroke-width="1" fill="none" opacity="0.7"/>
+        </g>
+
+        <path d="M365,128 Q362,126 360,127" stroke="#1a0a05" stroke-width="0.9" fill="none"/>
+        <path d="M397,128 Q400,126 402,127" stroke="#1a0a05" stroke-width="0.9" fill="none"/>
+        <path d="M368,135 Q366,136 365,135" stroke="#1a0a05" stroke-width="0.6" fill="none" opacity="0.6"/>
+
+        <path d="M381,136 Q378,148 381,151 Q384,153 386,151" stroke="#c89878" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="382" cy="151" rx="1.2" ry="0.8" fill="#c89878" opacity="0.5"/>
+        <ellipse cx="385" cy="151" rx="1.2" ry="0.8" fill="#c89878" opacity="0.5"/>
+
+        <path d="M373,160 Q381,156 390,160" stroke="#7a3a2a" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M374,160 Q381,158 388,160" stroke="#9a5a4a" stroke-width="0.8" fill="none" opacity="0.6"/>
+        <path d="M375,161 Q381,164 388,161" stroke="#c67858" stroke-width="0.8" fill="none" opacity="0.5"/>
+
+        <ellipse cx="361" cy="148" rx="6" ry="4" fill="#e89878" opacity="0.4"/>
+        <ellipse cx="400" cy="148" rx="6" ry="4" fill="#e89878" opacity="0.4"/>
+
+        <ellipse class="tear-girl-1" cx="372" cy="137" rx="2.2" ry="3.8" fill="#88ccff" opacity="0.85"/>
+        <ellipse class="tear-girl-2" cx="394" cy="137" rx="2.2" ry="3.8" fill="#88ccff" opacity="0.85"/>
+      </g>
+
+      <!-- Arms -->
+      <path d="M340,188 Q328,218 333,245 Q338,260 354,255 Q360,250 358,238 Q353,218 355,198 Z" fill="url(#girlDress)" stroke="#1a3a1a" stroke-width="1"/>
+      <path d="M412,188 Q424,218 419,245 Q414,260 398,255 Q392,250 394,238 Q399,218 397,198 Z" fill="url(#girlDress)" stroke="#1a3a1a" stroke-width="1"/>
+      <path d="M343,200 Q338,230 340,250" stroke="#1a4a1a" stroke-width="1" fill="none" opacity="0.5"/>
+      <path d="M409,200 Q414,230 412,250" stroke="#1a4a1a" stroke-width="1" fill="none" opacity="0.5"/>
+
+      <!-- Hands -->
+      <ellipse cx="370" cy="252" rx="9" ry="6.5" fill="url(#skinGrad2)" stroke="#c89878" stroke-width="0.5"/>
+      <ellipse cx="392" cy="252" rx="9" ry="6.5" fill="url(#skinGrad2)" stroke="#c89878" stroke-width="0.5"/>
+      <path d="M364,252 Q370,256 376,252" stroke="#c89878" stroke-width="0.6" fill="none" opacity="0.6"/>
+      <path d="M386,252 Q392,256 398,252" stroke="#c89878" stroke-width="0.6" fill="none" opacity="0.6"/>
+      <path d="M376,250 Q380,252 386,250" stroke="#c89878" stroke-width="0.5" fill="none" opacity="0.5"/>
     </g>
   </svg>
+
+  <!-- Rising heart sparks -->
+  <div id="heartSparks"></div>
 </div>
 
 <div class="message">"Every sorry is written with love..."</div>
 
 <script>
   const container = document.getElementById('heartContainer');
-  
+
   // Heart parametric function
   function heartPoint(t, scale = 1) {
     const x = 16 * Math.pow(Math.sin(t), 3);
     const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
     return { x: x * scale, y: y * scale };
   }
-  
+
   // Check if point is inside heart shape
   function isInsideHeart(px, py, scale = 1) {
     const x = px / scale;
     const y = -py / scale;
-    const normalizedX = x / 16;
-    const normalizedY = y / 16;
-    const eq = Math.pow(normalizedX * normalizedX + normalizedY * normalizedY - 1, 3) - normalizedX * normalizedX * normalizedY * normalizedY * normalizedY;
+    const nx = x / 16;
+    const ny = y / 16;
+    const eq = Math.pow(nx*nx + ny*ny - 1, 3) - nx*nx * ny*ny*ny;
     return eq <= 0;
   }
-  
-  // OPTIMIZED: Reduced layers and points to prevent lag while maintaining beautiful 3D effect
-  const layers = 12; 
+
+  // HEAVILY OPTIMIZED: Reduced layers and points to prevent lag
+  const layers = 8; // Reduced from 12
   const centerX = 200;
   const centerY = 200;
   const scale = 8;
-  
+
   for (let layer = 0; layer < layers; layer++) {
     const z = (layer - layers / 2) * 15;
     const layerScale = 1 - Math.abs(layer - layers / 2) / (layers / 2) * 0.4;
-    
-    // Create heart outline
-    const outlinePoints = 40; 
+
+    const outlinePoints = 24; // Reduced from 40
     for (let i = 0; i < outlinePoints; i++) {
       const t = (i / outlinePoints) * Math.PI * 2;
       const point = heartPoint(t, scale * layerScale);
-      
+
       const word = document.createElement('div');
       word.className = 'sorry-word';
       word.textContent = 'sorry';
@@ -373,16 +684,15 @@
       word.style.animationDelay = (Math.random() * 3) + 's';
       container.appendChild(word);
     }
-    
-    // Fill the heart (middle layers only)
-    if (layer > 3 && layer < layers - 3) {
-      const fillPoints = 20; 
+
+    if (layer > 2 && layer < layers - 2) {
+      const fillPoints = 10; // Reduced from 20
       for (let i = 0; i < fillPoints; i++) {
         const angle = Math.random() * Math.PI * 2;
         const radius = Math.random() * 12 * scale * layerScale;
         const px = Math.cos(angle) * radius;
         const py = Math.sin(angle) * radius;
-        
+
         if (isInsideHeart(px, py, scale * layerScale)) {
           const word = document.createElement('div');
           word.className = 'sorry-word';
@@ -398,33 +708,44 @@
       }
     }
   }
-  
-  // Background particles
+
+  // OPTIMIZED: Particle system with spawn limits to prevent memory leaks
+  const MAX_BG_PARTICLES = 15;
+  const MAX_FALLING = 10;
+  const MAX_SPARKLES = 15;
+  const MAX_HEART_SPARKS = 10;
+
+  let bgCount = 0, fallingCount = 0, sparkleCount = 0, heartSparkCount = 0;
+
   function createBgParticle() {
+    if (bgCount >= MAX_BG_PARTICLES) return;
+    bgCount++;
     const p = document.createElement('div');
     p.className = 'bg-particle';
     p.style.left = Math.random() * 100 + 'vw';
     p.style.animationDuration = (15 + Math.random() * 10) + 's';
-    p.style.animationDelay = Math.random() * 5 + 's';
+    p.style.animationDelay = Math.random() * 2 + 's';
     document.body.appendChild(p);
-    setTimeout(() => p.remove(), 25000);
+    setTimeout(() => { p.remove(); bgCount--; }, 25000);
   }
-  
-  // Falling sorry words
+
   function createFalling() {
+    if (fallingCount >= MAX_FALLING) return;
+    fallingCount++;
     const f = document.createElement('div');
     f.className = 'falling';
     f.textContent = 'sorry';
     f.style.left = Math.random() * 100 + 'vw';
-    f.style.animationDuration = (6 + Math.random() * 8) + 's';
-    f.style.fontSize = (16 + Math.random() * 24) + 'px';
+    f.style.animationDuration = (8 + Math.random() * 6) + 's';
+    f.style.fontSize = (16 + Math.random() * 20) + 'px';
     f.style.color = `hsl(${120 + Math.random() * 30}, 100%, ${60 + Math.random() * 30}%)`;
     document.body.appendChild(f);
-    setTimeout(() => f.remove(), 14000);
+    setTimeout(() => { f.remove(); fallingCount--; }, 14000);
   }
-  
-  // Sparkles
+
   function createSparkle() {
+    if (sparkleCount >= MAX_SPARKLES) return;
+    sparkleCount++;
     const s = document.createElement('div');
     s.className = 'sparkle';
     const angle = Math.random() * Math.PI * 2;
@@ -433,18 +754,37 @@
     s.style.top = (50 + Math.sin(angle) * distance / window.innerHeight * 100) + 'vh';
     s.style.animationDuration = (2 + Math.random() * 2) + 's';
     document.body.appendChild(s);
-    setTimeout(() => s.remove(), 4000);
+    setTimeout(() => { s.remove(); sparkleCount--; }, 4000);
   }
-  
+
+  const heartSparks = document.getElementById('heartSparks');
+  function createHeartSpark() {
+    if (heartSparkCount >= MAX_HEART_SPARKS) return;
+    heartSparkCount++;
+    const s = document.createElement('div');
+    s.className = 'heart-spark';
+    const xPct = 58 + (Math.random() * 6 - 3);
+    const yPct = 50 + (Math.random() * 4 - 2);
+    s.style.left = xPct + '%';
+    s.style.top = yPct + '%';
+    s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+    s.style.animationDuration = (1.8 + Math.random() * 1.2) + 's';
+    heartSparks.appendChild(s);
+    setTimeout(() => { s.remove(); heartSparkCount--; }, 3000);
+  }
+
   // Initialize effects
-  for (let i = 0; i < 20; i++) setTimeout(createBgParticle, i * 300);
-  setInterval(createBgParticle, 800);
-  
-  for (let i = 0; i < 10; i++) setTimeout(createFalling, i * 300);
-  setInterval(createFalling, 500);
-  
-  setInterval(createSparkle, 200);
-  for (let i = 0; i < 15; i++) setTimeout(createSparkle, i * 100);
+  for (let i = 0; i < 10; i++) setTimeout(createBgParticle, i * 400);
+  setInterval(createBgParticle, 2000); // Slower spawn rate
+
+  for (let i = 0; i < 5; i++) setTimeout(createFalling, i * 400);
+  setInterval(createFalling, 1500); // Slower spawn rate
+
+  setInterval(createSparkle, 600); // Slower spawn rate
+  for (let i = 0; i < 10; i++) setTimeout(createSparkle, i * 200);
+
+  setInterval(createHeartSpark, 300);
+  for (let i = 0; i < 5; i++) setTimeout(createHeartSpark, i * 200);
 </script>
 
 </body>
