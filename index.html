@@ -41,7 +41,7 @@
     top: 4%;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 52px;
+    font-size: 42px;
     font-weight: bold;
     color: #b8ffb8;
     text-shadow: 
@@ -49,7 +49,7 @@
       0 0 40px #00cc00, 
       0 0 80px #009900,
       0 0 120px #006600;
-    letter-spacing: 10px;
+    letter-spacing: 6px;
     animation: titlePulse 2.5s ease-in-out infinite, titleFloat 4s ease-in-out infinite;
     z-index: 100;
     text-align: center;
@@ -71,27 +71,24 @@
     50% { top: 3.5%; }
   }
   
-  /* 3D Heart Scene */
+  /* 3D Heart Scene - Moved up & slightly transparent to let couple shine */
   .heart-scene {
-    position: relative;
-    width: 500px;
-    height: 500px;
+    position: fixed;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
     transform-style: preserve-3d;
     animation: sceneRotate 20s linear infinite;
+    opacity: 0.6;
+    z-index: 10;
+    pointer-events: none;
   }
   
   @keyframes sceneRotate {
-    0% { transform: rotateY(0deg) rotateX(15deg); }
-    100% { transform: rotateY(360deg) rotateX(15deg); }
-  }
-  
-  .heart-layer {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
+    0% { transform: translate(-50%, -50%) rotateY(0deg) rotateX(15deg); }
+    100% { transform: translate(-50%, -50%) rotateY(360deg) rotateX(15deg); }
   }
   
   .sorry-word {
@@ -137,14 +134,74 @@
     50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.8; }
   }
   
+  /* Couple Scene Container */
+  .couple-container {
+    position: fixed;
+    bottom: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 550px;
+    height: 380px;
+    z-index: 50;
+    animation: fadeInUp 2s ease-out 0.5s forwards;
+    opacity: 0;
+  }
+  
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateX(-50%) translateY(30px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+  
+  /* SVG Animations */
+  .glow-heart {
+    animation: heartBeat 1.5s ease-in-out infinite;
+    transform-origin: 240px 210px;
+  }
+  
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px #00ff00); }
+    50% { transform: scale(1.2); filter: drop-shadow(0 0 15px #00ff00); }
+  }
+  
+  .boy-group {
+    animation: boyBreathe 3s ease-in-out infinite;
+    transform-origin: 180px 320px;
+  }
+  
+  @keyframes boyBreathe {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+  
+  .girl-group {
+    animation: girlBreathe 4s ease-in-out infinite;
+    transform-origin: 380px 330px;
+  }
+  
+  @keyframes girlBreathe {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+  }
+  
+  .tear {
+    animation: tearDrop 2.5s ease-in infinite;
+    opacity: 0;
+  }
+  
+  @keyframes tearDrop {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(50px); opacity: 0; }
+  }
+  
   /* Bottom message */
   .message {
     position: fixed;
-    bottom: 6%;
+    bottom: 4%;
     left: 50%;
     transform: translateX(-50%);
     color: #d4ffd4;
-    font-size: 26px;
+    font-size: 22px;
     font-style: italic;
     text-align: center;
     text-shadow: 0 0 20px #00ff00, 0 0 40px #00cc00;
@@ -204,12 +261,76 @@
   <div id="heartContainer"></div>
 </div>
 
+<!-- Animated Couple Scene -->
+<div class="couple-container">
+  <svg viewBox="0 0 550 380" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="greenGlow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="4" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <!-- Ground shadow -->
+    <ellipse cx="275" cy="340" rx="200" ry="15" fill="rgba(0,50,0,0.3)"/>
+
+    <!-- BOY (Kneeling on left, offering heart) -->
+    <g class="boy-group">
+      <!-- Back leg (kneeling) -->
+      <path d="M140,260 L120,320 L160,320 L170,260" fill="#1a4a1a"/>
+      <!-- Front leg (knee up) -->
+      <path d="M220,260 L240,300 L260,300 L230,250" fill="#1a4a1a"/>
+      <!-- Body -->
+      <path d="M150,170 L140,260 L220,260 L210,170 Z" fill="#2d6a2d"/>
+      <!-- Head -->
+      <circle cx="180" cy="140" r="30" fill="#f5d0b0"/>
+      <!-- Hair -->
+      <path d="M150,135 Q180,100 210,135 Q215,155 205,150 Q180,120 155,150 Q145,155 150,135" fill="#2a1a0a"/>
+      <!-- Face (Pleading) -->
+      <circle cx="170" cy="135" r="3" fill="#333"/>
+      <circle cx="190" cy="135" r="3" fill="#333"/>
+      <path d="M173,155 Q180,150 187,155" stroke="#333" stroke-width="2" fill="none"/>
+      <!-- Arm (back) -->
+      <path d="M150,180 L130,230" stroke="#f5d0b0" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <!-- Arm (front, offering heart) -->
+      <path d="M210,180 L240,210" stroke="#f5d0b0" stroke-width="12" stroke-linecap="round" fill="none"/>
+      
+      <!-- Glowing Heart in hands -->
+      <path class="glow-heart" d="M240,200 C240,185 260,185 260,200 C260,215 240,235 240,235 C240,235 220,215 220,200 C220,185 240,185 240,200" fill="#00ff00" filter="url(#greenGlow)"/>
+    </g>
+
+    <!-- GIRL (Standing on right, sad) -->
+    <g class="girl-group">
+      <!-- Dress -->
+      <path d="M350,160 L330,330 L430,330 L410,160 Z" fill="#4a8c4a"/>
+      <!-- Head -->
+      <circle cx="380" cy="130" r="32" fill="#f5d0b0"/>
+      <!-- Hair (Long, sad) -->
+      <path d="M348,130 Q380,85 412,130 Q420,180 415,220 L395,220 Q400,180 390,160 Q380,130 370,160 Q360,180 365,220 L345,220 Q340,180 348,130" fill="#3d2b1f"/>
+      <!-- Face (Sad, looking down) -->
+      <path d="M370,125 Q375,128 380,125" stroke="#333" stroke-width="2.5" fill="none"/>
+      <path d="M385,125 Q390,128 395,125" stroke="#333" stroke-width="2.5" fill="none"/>
+      <path d="M372,148 Q382,142 392,148" stroke="#333" stroke-width="2.5" fill="none"/>
+      
+      <!-- Animated Tear -->
+      <circle class="tear" cx="392" cy="132" r="3.5" fill="#88ccff"/>
+      
+      <!-- Arms (crossed/hugging self sadly) -->
+      <path d="M350,170 L330,230 L350,220" stroke="#f5d0b0" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <path d="M410,170 L430,230 L410,220" stroke="#f5d0b0" stroke-width="12" stroke-linecap="round" fill="none"/>
+    </g>
+  </svg>
+</div>
+
 <div class="message">"Every sorry is written with love..."</div>
 
 <script>
   const container = document.getElementById('heartContainer');
   
-  // Heart parametric function - returns x, y for given t
+  // Heart parametric function
   function heartPoint(t, scale = 1) {
     const x = 16 * Math.pow(Math.sin(t), 3);
     const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
@@ -218,31 +339,26 @@
   
   // Check if point is inside heart shape
   function isInsideHeart(px, py, scale = 1) {
-    // Normalize coordinates
     const x = px / scale;
     const y = -py / scale;
-    
-    // Heart implicit equation: (x² + y² - 1)³ - x²y³ ≤ 0
-    // Adjusted for our heart shape
     const normalizedX = x / 16;
     const normalizedY = y / 16;
-    
     const eq = Math.pow(normalizedX * normalizedX + normalizedY * normalizedY - 1, 3) - normalizedX * normalizedX * normalizedY * normalizedY * normalizedY;
     return eq <= 0;
   }
   
-  // Create 3D heart with multiple layers
-  const layers = 20; // More layers for better 3D effect
-  const centerX = 250;
-  const centerY = 250;
-  const scale = 10;
+  // OPTIMIZED: Reduced layers and points to prevent lag while maintaining beautiful 3D effect
+  const layers = 12; 
+  const centerX = 200;
+  const centerY = 200;
+  const scale = 8;
   
   for (let layer = 0; layer < layers; layer++) {
     const z = (layer - layers / 2) * 15;
     const layerScale = 1 - Math.abs(layer - layers / 2) / (layers / 2) * 0.4;
     
-    // Create heart outline for this layer
-    const outlinePoints = 60;
+    // Create heart outline
+    const outlinePoints = 40; 
     for (let i = 0; i < outlinePoints; i++) {
       const t = (i / outlinePoints) * Math.PI * 2;
       const point = heartPoint(t, scale * layerScale);
@@ -258,17 +374,15 @@
       container.appendChild(word);
     }
     
-    // Fill the heart with more words (only for middle layers)
+    // Fill the heart (middle layers only)
     if (layer > 3 && layer < layers - 3) {
-      const fillPoints = 40;
+      const fillPoints = 20; 
       for (let i = 0; i < fillPoints; i++) {
-        // Random point within heart bounds
         const angle = Math.random() * Math.PI * 2;
         const radius = Math.random() * 12 * scale * layerScale;
         const px = Math.cos(angle) * radius;
         const py = Math.sin(angle) * radius;
         
-        // Check if inside heart
         if (isInsideHeart(px, py, scale * layerScale)) {
           const word = document.createElement('div');
           word.className = 'sorry-word';
@@ -309,7 +423,7 @@
     setTimeout(() => f.remove(), 14000);
   }
   
-  // Sparkles around heart
+  // Sparkles
   function createSparkle() {
     const s = document.createElement('div');
     s.className = 'sparkle';
@@ -323,14 +437,14 @@
   }
   
   // Initialize effects
-  for (let i = 0; i < 30; i++) setTimeout(createBgParticle, i * 300);
+  for (let i = 0; i < 20; i++) setTimeout(createBgParticle, i * 300);
   setInterval(createBgParticle, 800);
   
-  for (let i = 0; i < 15; i++) setTimeout(createFalling, i * 300);
-  setInterval(createFalling, 400);
+  for (let i = 0; i < 10; i++) setTimeout(createFalling, i * 300);
+  setInterval(createFalling, 500);
   
-  setInterval(createSparkle, 150);
-  for (let i = 0; i < 20; i++) setTimeout(createSparkle, i * 100);
+  setInterval(createSparkle, 200);
+  for (let i = 0; i < 15; i++) setTimeout(createSparkle, i * 100);
 </script>
 
 </body>
