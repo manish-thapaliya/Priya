@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sorry Love 💚</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a3d0a, #1a5f1a, #2d8b2d, #0f4f0f);
+    background-size: 400% 400%;
+    animation: bgShift 15s ease infinite;
+    overflow: hidden;
+    font-family: 'Georgia', serif;
+    perspective: 1200px;
+  }
+  
+  @keyframes bgShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  
+  /* Falling sorry words */
+  .falling {
+    position: absolute;
+    color: #7fff7f;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+    animation: fall linear infinite;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  
+  @keyframes fall {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+  
+  /* Title */
+  .title {
+    position: absolute;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 48px;
+    color: #b8ffb8;
+    text-shadow: 0 0 20px #00ff00, 0 0 40px #00cc00, 0 0 60px #009900;
+    letter-spacing: 8px;
+    animation: titlePulse 2s ease-in-out infinite, titleFloat 4s ease-in-out infinite;
+    z-index: 10;
+  }
+  
+  @keyframes titlePulse {
+    0%, 100% { text-shadow: 0 0 20px #00ff00, 0 0 40px #00cc00; }
+    50% { text-shadow: 0 0 40px #00ff00, 0 0 80px #00ff00, 0 0 120px #00cc00; }
+  }
+  
+  @keyframes titleFloat {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-15px); }
+  }
+  
+  /* 3D Heart container */
+  .heart-scene {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
+    transform-style: preserve-3d;
+  }
+  
+  .heart-3d {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: rotateHeart 12s linear infinite;
+  }
+  
+  @keyframes rotateHeart {
+    0% { transform: rotateY(0deg) rotateX(10deg); }
+    100% { transform: rotateY(360deg) rotateX(10deg); }
+  }
+  
+  .sorry-word {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: #b8ffb8;
+    font-weight: bold;
+    font-size: 18px;
+    text-shadow: 0 0 8px #00ff00, 0 0 16px #00cc00;
+    transform-style: preserve-3d;
+    white-space: nowrap;
+    animation: wordGlow 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes wordGlow {
+    from { text-shadow: 0 0 8px #00ff00, 0 0 16px #00cc00; }
+    to { text-shadow: 0 0 16px #00ff00, 0 0 32px #00ff00, 0 0 48px #009900; }
+  }
+  
+  /* Bottom message */
+  .message {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #d4ffd4;
+    font-size: 24px;
+    font-style: italic;
+    text-align: center;
+    text-shadow: 0 0 15px #00ff00;
+    animation: messageFade 3s ease-in-out infinite;
+    z-index: 10;
+  }
+  
+  @keyframes messageFade {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+  
+  /* Sparkles */
+  .sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+    animation: sparkle 3s linear infinite;
+  }
+  
+  @keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1.5); }
+  }
+</style>
+</head>
+<body>
+
+<div class="title">💚 SORRY LOVE 💚</div>
+
+<div class="heart-scene">
+  <div class="heart-3d" id="heart3d"></div>
+</div>
+
+<div class="message">"Every sorry is written with love..."</div>
+
+<script>
+  // Build 3D heart from "sorry" words using heart parametric equation
+  const heart = document.getElementById('heart3d');
+  const layers = 12;
+  const wordsPerLayer = 22;
+  
+  for (let layer = 0; layer < layers; layer++) {
+    const z = (layer - layers / 2) * 18;
+    const scale = 1 - Math.abs(layer - layers / 2) / (layers / 2) * 0.3;
+    
+    for (let i = 0; i < wordsPerLayer; i++) {
+      const t = (i / wordsPerLayer) * Math.PI * 2;
+      // Heart parametric equations
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+      
+      const word = document.createElement('div');
+      word.className = 'sorry-word';
+      word.textContent = 'sorry';
+      word.style.transform = `translate(-50%, -50%) translate3d(${x * 8 * scale}px, ${-y * 8 * scale}px, ${z}px)`;
+      word.style.fontSize = (14 + Math.random() * 6) + 'px';
+      word.style.animationDelay = (Math.random() * 2) + 's';
+      heart.appendChild(word);
+    }
+  }
+  
+  // Falling "sorry" words
+  function createFalling() {
+    const f = document.createElement('div');
+    f.className = 'falling';
+    f.textContent = 'sorry';
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.animationDuration = (5 + Math.random() * 7) + 's';
+    f.style.fontSize = (14 + Math.random() * 20) + 'px';
+    f.style.color = `hsl(${120 + Math.random() * 30}, 100%, ${60 + Math.random() * 30}%)`;
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 12000);
+  }
+  
+  setInterval(createFalling, 300);
+  for (let i = 0; i < 20; i++) setTimeout(createFalling, i * 200);
+  
+  // Sparkles around heart
+  function createSparkle() {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = (30 + Math.random() * 40) + 'vw';
+    s.style.top = (30 + Math.random() * 40) + 'vh';
+    s.style.animationDuration = (2 + Math.random() * 2) + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 4000);
+  }
+  
+  setInterval(createSparkle, 200);
+</script>
+
+</body>
+</html>
