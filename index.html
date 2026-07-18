@@ -2,211 +2,335 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Sorry Priya </title>
+<title>Sorry Priya with love 💚</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   
   body {
     min-height: 100vh;
-    background: linear-gradient(135deg, #0a3d0a, #1a5f1a, #2d8b2d, #0f4f0f);
-    background-size: 400% 400%;
-    animation: bgShift 15s ease infinite;
+    background: radial-gradient(ellipse at center, #0d4d0d 0%, #062806 50%, #000000 100%);
     overflow: hidden;
     font-family: 'Georgia', serif;
-    perspective: 1200px;
+    perspective: 1500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   
-  @keyframes bgShift {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
-  
-  /* Falling sorry words */
-  .falling {
+  /* Animated background particles */
+  .bg-particle {
     position: absolute;
-    color: #7fff7f;
-    font-size: 20px;
-    font-weight: bold;
-    text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
-    animation: fall linear infinite;
-    opacity: 0.7;
-    pointer-events: none;
+    width: 3px;
+    height: 3px;
+    background: #00ff00;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: floatBg 20s linear infinite;
   }
   
-  @keyframes fall {
-    0% { transform: translateY(-100vh) rotate(0deg); opacity: 0; }
-    10% { opacity: 0.8; }
-    90% { opacity: 0.8; }
-    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  @keyframes floatBg {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.4; }
+    90% { opacity: 0.4; }
+    100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
   }
   
   /* Title */
   .title {
-    position: absolute;
-    top: 5%;
+    position: fixed;
+    top: 4%;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 48px;
+    font-size: 52px;
+    font-weight: bold;
     color: #b8ffb8;
-    text-shadow: 0 0 20px #00ff00, 0 0 40px #00cc00, 0 0 60px #009900;
-    letter-spacing: 8px;
-    animation: titlePulse 2s ease-in-out infinite, titleFloat 4s ease-in-out infinite;
-    z-index: 10;
+    text-shadow: 
+      0 0 20px #00ff00, 
+      0 0 40px #00cc00, 
+      0 0 80px #009900,
+      0 0 120px #006600;
+    letter-spacing: 10px;
+    animation: titlePulse 2.5s ease-in-out infinite, titleFloat 4s ease-in-out infinite;
+    z-index: 100;
+    text-align: center;
   }
   
   @keyframes titlePulse {
-    0%, 100% { text-shadow: 0 0 20px #00ff00, 0 0 40px #00cc00; }
-    50% { text-shadow: 0 0 40px #00ff00, 0 0 80px #00ff00, 0 0 120px #00cc00; }
+    0%, 100% { 
+      text-shadow: 0 0 20px #00ff00, 0 0 40px #00cc00, 0 0 80px #009900;
+      transform: translateX(-50%) scale(1);
+    }
+    50% { 
+      text-shadow: 0 0 40px #00ff00, 0 0 80px #00ff00, 0 0 120px #00cc00, 0 0 160px #009900;
+      transform: translateX(-50%) scale(1.05);
+    }
   }
   
   @keyframes titleFloat {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(-15px); }
+    0%, 100% { top: 4%; }
+    50% { top: 3.5%; }
   }
   
-  /* 3D Heart container */
+  /* 3D Heart Scene */
   .heart-scene {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 400px;
-    height: 400px;
+    position: relative;
+    width: 500px;
+    height: 500px;
     transform-style: preserve-3d;
+    animation: sceneRotate 20s linear infinite;
   }
   
-  .heart-3d {
-    position: relative;
+  @keyframes sceneRotate {
+    0% { transform: rotateY(0deg) rotateX(15deg); }
+    100% { transform: rotateY(360deg) rotateX(15deg); }
+  }
+  
+  .heart-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     transform-style: preserve-3d;
-    animation: rotateHeart 12s linear infinite;
-  }
-  
-  @keyframes rotateHeart {
-    0% { transform: rotateY(0deg) rotateX(10deg); }
-    100% { transform: rotateY(360deg) rotateX(10deg); }
   }
   
   .sorry-word {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    color: #b8ffb8;
+    color: #7fff7f;
     font-weight: bold;
-    font-size: 18px;
-    text-shadow: 0 0 8px #00ff00, 0 0 16px #00cc00;
+    text-shadow: 
+      0 0 10px #00ff00, 
+      0 0 20px #00cc00,
+      0 0 30px #009900;
     transform-style: preserve-3d;
     white-space: nowrap;
-    animation: wordGlow 2s ease-in-out infinite alternate;
+    animation: wordPulse 3s ease-in-out infinite alternate;
   }
   
-  @keyframes wordGlow {
-    from { text-shadow: 0 0 8px #00ff00, 0 0 16px #00cc00; }
-    to { text-shadow: 0 0 16px #00ff00, 0 0 32px #00ff00, 0 0 48px #009900; }
+  @keyframes wordPulse {
+    from { 
+      text-shadow: 0 0 10px #00ff00, 0 0 20px #00cc00;
+      color: #7fff7f;
+    }
+    to { 
+      text-shadow: 0 0 20px #00ff00, 0 0 40px #00ff00, 0 0 60px #00cc00;
+      color: #b8ffb8;
+    }
+  }
+  
+  /* Center glow */
+  .center-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200px;
+    height: 200px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(0,255,0,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: glowPulse 2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  
+  @keyframes glowPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+    50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.8; }
   }
   
   /* Bottom message */
   .message {
-    position: absolute;
-    bottom: 8%;
+    position: fixed;
+    bottom: 6%;
     left: 50%;
     transform: translateX(-50%);
     color: #d4ffd4;
-    font-size: 24px;
+    font-size: 26px;
     font-style: italic;
     text-align: center;
-    text-shadow: 0 0 15px #00ff00;
+    text-shadow: 0 0 20px #00ff00, 0 0 40px #00cc00;
     animation: messageFade 3s ease-in-out infinite;
-    z-index: 10;
+    z-index: 100;
+    max-width: 80%;
   }
   
   @keyframes messageFade {
-    0%, 100% { opacity: 0.6; }
-    50% { opacity: 1; }
+    0%, 100% { opacity: 0.7; transform: translateX(-50%) translateY(0); }
+    50% { opacity: 1; transform: translateX(-50%) translateY(-10px); }
+  }
+  
+  /* Falling sorry words */
+  .falling {
+    position: fixed;
+    color: #7fff7f;
+    font-weight: bold;
+    text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+    animation: fall linear infinite;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  @keyframes fall {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.7; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
   }
   
   /* Sparkles */
   .sparkle {
-    position: absolute;
-    width: 4px;
-    height: 4px;
+    position: fixed;
+    width: 5px;
+    height: 5px;
     background: #ffffff;
     border-radius: 50%;
-    box-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
-    animation: sparkle 3s linear infinite;
+    box-shadow: 0 0 15px #00ff00, 0 0 30px #00ff00;
+    animation: sparkle 2.5s linear infinite;
+    pointer-events: none;
   }
   
   @keyframes sparkle {
-    0%, 100% { opacity: 0; transform: scale(0); }
-    50% { opacity: 1; transform: scale(1.5); }
+    0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+    50% { opacity: 1; transform: scale(2) rotate(180deg); }
   }
 </style>
 </head>
 <body>
 
-<div class="title">💚 SORRY Priyashi 💚</div>
+<div class="title">💚 SORRY PRIYASHI WITH LOTS OF LOVE 💚</div>
 
 <div class="heart-scene">
-  <div class="heart-3d" id="heart3d"></div>
+  <div class="center-glow"></div>
+  <div id="heartContainer"></div>
 </div>
 
 <div class="message">"Every sorry is written with love..."</div>
 
 <script>
-  // Build 3D heart from "sorry" words using heart parametric equation
-  const heart = document.getElementById('heart3d');
-  const layers = 12;
-  const wordsPerLayer = 22;
+  const container = document.getElementById('heartContainer');
+  
+  // Heart parametric function - returns x, y for given t
+  function heartPoint(t, scale = 1) {
+    const x = 16 * Math.pow(Math.sin(t), 3);
+    const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+    return { x: x * scale, y: y * scale };
+  }
+  
+  // Check if point is inside heart shape
+  function isInsideHeart(px, py, scale = 1) {
+    // Normalize coordinates
+    const x = px / scale;
+    const y = -py / scale;
+    
+    // Heart implicit equation: (x² + y² - 1)³ - x²y³ ≤ 0
+    // Adjusted for our heart shape
+    const normalizedX = x / 16;
+    const normalizedY = y / 16;
+    
+    const eq = Math.pow(normalizedX * normalizedX + normalizedY * normalizedY - 1, 3) - normalizedX * normalizedX * normalizedY * normalizedY * normalizedY;
+    return eq <= 0;
+  }
+  
+  // Create 3D heart with multiple layers
+  const layers = 20; // More layers for better 3D effect
+  const centerX = 250;
+  const centerY = 250;
+  const scale = 10;
   
   for (let layer = 0; layer < layers; layer++) {
-    const z = (layer - layers / 2) * 18;
-    const scale = 1 - Math.abs(layer - layers / 2) / (layers / 2) * 0.3;
+    const z = (layer - layers / 2) * 15;
+    const layerScale = 1 - Math.abs(layer - layers / 2) / (layers / 2) * 0.4;
     
-    for (let i = 0; i < wordsPerLayer; i++) {
-      const t = (i / wordsPerLayer) * Math.PI * 2;
-      // Heart parametric equations
-      const x = 16 * Math.pow(Math.sin(t), 3);
-      const y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+    // Create heart outline for this layer
+    const outlinePoints = 60;
+    for (let i = 0; i < outlinePoints; i++) {
+      const t = (i / outlinePoints) * Math.PI * 2;
+      const point = heartPoint(t, scale * layerScale);
       
       const word = document.createElement('div');
       word.className = 'sorry-word';
       word.textContent = 'sorry';
-      word.style.transform = `translate(-50%, -50%) translate3d(${x * 8 * scale}px, ${-y * 8 * scale}px, ${z}px)`;
-      word.style.fontSize = (14 + Math.random() * 6) + 'px';
-      word.style.animationDelay = (Math.random() * 2) + 's';
-      heart.appendChild(word);
+      word.style.fontSize = (12 + Math.random() * 4) + 'px';
+      word.style.left = (centerX + point.x) + 'px';
+      word.style.top = (centerY + point.y) + 'px';
+      word.style.transform = `translate(-50%, -50%) translateZ(${z}px)`;
+      word.style.animationDelay = (Math.random() * 3) + 's';
+      container.appendChild(word);
+    }
+    
+    // Fill the heart with more words (only for middle layers)
+    if (layer > 3 && layer < layers - 3) {
+      const fillPoints = 40;
+      for (let i = 0; i < fillPoints; i++) {
+        // Random point within heart bounds
+        const angle = Math.random() * Math.PI * 2;
+        const radius = Math.random() * 12 * scale * layerScale;
+        const px = Math.cos(angle) * radius;
+        const py = Math.sin(angle) * radius;
+        
+        // Check if inside heart
+        if (isInsideHeart(px, py, scale * layerScale)) {
+          const word = document.createElement('div');
+          word.className = 'sorry-word';
+          word.textContent = 'sorry';
+          word.style.fontSize = (10 + Math.random() * 4) + 'px';
+          word.style.left = (centerX + px) + 'px';
+          word.style.top = (centerY + py) + 'px';
+          word.style.transform = `translate(-50%, -50%) translateZ(${z}px)`;
+          word.style.opacity = 0.7 + Math.random() * 0.3;
+          word.style.animationDelay = (Math.random() * 3) + 's';
+          container.appendChild(word);
+        }
+      }
     }
   }
   
-  // Falling "sorry" words
+  // Background particles
+  function createBgParticle() {
+    const p = document.createElement('div');
+    p.className = 'bg-particle';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (15 + Math.random() * 10) + 's';
+    p.style.animationDelay = Math.random() * 5 + 's';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 25000);
+  }
+  
+  // Falling sorry words
   function createFalling() {
     const f = document.createElement('div');
     f.className = 'falling';
     f.textContent = 'sorry';
     f.style.left = Math.random() * 100 + 'vw';
-    f.style.animationDuration = (5 + Math.random() * 7) + 's';
-    f.style.fontSize = (14 + Math.random() * 20) + 'px';
+    f.style.animationDuration = (6 + Math.random() * 8) + 's';
+    f.style.fontSize = (16 + Math.random() * 24) + 'px';
     f.style.color = `hsl(${120 + Math.random() * 30}, 100%, ${60 + Math.random() * 30}%)`;
     document.body.appendChild(f);
-    setTimeout(() => f.remove(), 12000);
+    setTimeout(() => f.remove(), 14000);
   }
-  
-  setInterval(createFalling, 300);
-  for (let i = 0; i < 20; i++) setTimeout(createFalling, i * 200);
   
   // Sparkles around heart
   function createSparkle() {
     const s = document.createElement('div');
     s.className = 'sparkle';
-    s.style.left = (30 + Math.random() * 40) + 'vw';
-    s.style.top = (30 + Math.random() * 40) + 'vh';
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 200 + Math.random() * 100;
+    s.style.left = (50 + Math.cos(angle) * distance / window.innerWidth * 100) + 'vw';
+    s.style.top = (50 + Math.sin(angle) * distance / window.innerHeight * 100) + 'vh';
     s.style.animationDuration = (2 + Math.random() * 2) + 's';
     document.body.appendChild(s);
     setTimeout(() => s.remove(), 4000);
   }
   
-  setInterval(createSparkle, 200);
+  // Initialize effects
+  for (let i = 0; i < 30; i++) setTimeout(createBgParticle, i * 300);
+  setInterval(createBgParticle, 800);
+  
+  for (let i = 0; i < 15; i++) setTimeout(createFalling, i * 300);
+  setInterval(createFalling, 400);
+  
+  setInterval(createSparkle, 150);
+  for (let i = 0; i < 20; i++) setTimeout(createSparkle, i * 100);
 </script>
 
 </body>
